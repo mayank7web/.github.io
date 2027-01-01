@@ -990,7 +990,18 @@ function clearAttachment() {
 $("attachment").onclick = clearAttachment;
 
 renderHistory();
+body, button, input, textarea, .message, .content {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
 
+.message, .content {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+#chat {
+  scroll-behavior: auto;
+}
 </script>
 </body>
 </html>
