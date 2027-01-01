@@ -1,1 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Mayank AI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #212121;
+  --sidebar: #171717;
+  --card: #2b2b2b;
+  --border: #383838;
+  --text: #ececec;
+  --muted: #a5a5a5;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont,
+  "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 260px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 600;
+  padding: 8px;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #f5f5f5;
+  color: #171717;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.sidebar-title {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 35px 10px 12px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  margin: 4px 0;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #d6d6d6;
+}
+
+.nav-item.active {
+  background: #303030;
+  color: white;
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+}
+
+.profile {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding: 18px 5px 0;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #7654a8;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.profile small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.main {
+  margin-left: 260px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  border-bottom: 1px solid #ffffff0a;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.status {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #68c79b;
+}
+
+.workspace {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.welcome {
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+}
+
+.ai-symbol {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 25px;
+  border-radius: 22px;
+  background: #f4f4f4;
+  color: #212121;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 30px #00000020;
+}
+
+.ai-symbol svg {
+  width: 42px;
+  height: 42px;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.15;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 16px auto 35px;
+  max-width: 480px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  text-align: left;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 20px;
+  transition: background .2s, transform .2s;
+}
+
+.card:hover {
+  background: #343434;
+  transform: translateY(-3px);
+}
+
+.card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #383838;
+  margin-bottom: 14px;
+}
+
+.card-icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: #d4d4d4;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.chat-hint {
+  margin: 28px auto 0;
+  padding: 16px 22px;
+  background: #303030;
+  border: 1px solid #444;
+  border-radius: 30px;
+  font-size: 15px;
+  color: #ddd;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  padding: 20px 15px 35px;
+}
+
+.mobile-brand {
+  display: none;
+}
+
+@media(max-width: 760px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  header {
+    padding: 0 18px;
+  }
+
+  .workspace {
+    padding: 30px 16px;
+  }
+
+  .cards {
+    gap: 10px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+
+  footer {
+    padding-bottom: 85px;
+  }
+}
+
+@media(max-width: 360px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+  <div class="brand">
+    <div class="logo">M</div>
+    Mayank AI
+  </div>
+
+  <div class="sidebar-title">WORKSPACE</div>
+
+  <div class="nav-item active">
+    <svg viewBox="0 0 24 24">
+      <path d="M3 10L12 3l9 7v11H3z"/>
+    </svg>
+    Home
+  </div>
+
+  <div class="sidebar-title">CAPABILITIES</div>
+
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24">
+      <path d="M3 5h8v15H3zM13 5h8v15h-8z"/>
+    </svg>
+    Study assistant
+  </div>
+
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24">
+      <path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>
+    </svg>
+    Coding
+  </div>
+
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24">
+      <circle cx="10" cy="10" r="7"/>
+      <path d="M15 15l6 6"/>
+    </svg>
+    Research
+  </div>
+
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24">
+      <path d="M5 3h10l5 5v13H5zM9 12h7M9 16h7"/>
+    </svg>
+    Documents
+  </div>
+
+  <div class="profile">
+    <div class="avatar">M</div>
+    <div>
+      Mayank
+      <small>Personal workspace</small>
+    </div>
+  </div>
+
+</aside>
+
+<main class="main">
+
+  <header>
+    <div class="header-title">Mayank AI</div>
+    <div class="status">
+      <span class="dot"></span>
+      AI Assistant
+    </div>
+  </header>
+
+  <section class="workspace">
+
+    <div class="welcome">
+
+      <div class="ai-symbol">
+        <svg viewBox="0 0 48 48" fill="none"
+        stroke="currentColor" stroke-width="3.5"
+        stroke-linejoin="round">
+          <path d="M24 3L30 17L45 24L30 30
+          L24 45L17 30L3 24L17 17Z"/>
+        </svg>
+      </div>
+
+      <h1>How can I help you?</h1>
+
+      <p class="description">
+        Welcome to Mayank AI, your personal
+        intelligent assistant for learning,
+        creating and exploring ideas.
+      </p>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 5h8v15H3zM13 5h8v15h-8z"/>
+            </svg>
+          </div>
+          <h3>Study & Learn</h3>
+          <p>Understand concepts and solve questions.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>
+            </svg>
+          </div>
+          <h3>Code & Build</h3>
+          <p>Develop websites and coding projects.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7"/>
+              <path d="M15 15l6 6"/>
+            </svg>
+          </div>
+          <h3>Research</h3>
+          <p>Explore topics and discover information.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 3h10l5 5v13H5zM9 12h7M9 16h7"/>
+            </svg>
+          </div>
+          <h3>Write & Create</h3>
+          <p>Draft documents and creative content.</p>
+        </article>
+
+      </div>
+
+      <div class="chat-hint">
+        Start a conversation using the chat button ↘
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2027 Mayank AI · Personal AI Workspace
+  </footer>
+
+</main>
+
+<!-- PASTE YOUR ORIGINAL ASHNA AI SCRIPT HERE -->
+
+</body>
+</html>
 <script src="https://app.ashna.ai/embed/agent-widget.js" data-agent-id="6b37dc39a3a00e001abd571d" data-token="eyJhbGciOiJIUzI1NiJ9.eyJhZ2VudElkIjoiNmIzN2RjMzlhM2EwMGUwMDFhYmQ1NzFkIiwidXNlcklkIjoiNmFkZGQyMDZkNGQyYjQyYzRlYjQ1ZjliIiwiYWxsb3dlZE9yaWdpbnMiOlsibWF5YW5rN3dlYi5naXRodWIuaW8iXSwib3JpZ2luRG9tYWluIjoibWF5YW5rN3dlYi5naXRodWIuaW8iLCJhc3NpZ25lZE9yZ0lkIjoiIiwiaWF0IjoxNzk4ODIzMjIyLCJpc3MiOiJhc2huYUFJIiwiYXVkIjoiYXNobmFBSSIsInN1YiI6IjZiMzdkYzM5YTNhMDBlMDAxYWJkNTcxZCJ9.wuuJ7sENGMyVVhOkBS_DekhMZCvFPtz736GRHepuHSQ" data-view="sidebar" data-icon-color="#7c3aed" data-icon-shape="circle" async></script>
